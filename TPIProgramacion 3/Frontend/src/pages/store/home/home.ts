@@ -79,6 +79,7 @@ buscador?.addEventListener("input", () => {
 const valorCarrito = document.querySelector<HTMLSpanElement>("#valor-carrito");
 
 function mostrarValorCarrito() {
+    const spanCarrito = valorCarrito ?? document.querySelector<HTMLSpanElement>("#valor-carrito");
     const guardadoLocal = localStorage.getItem("carrito");
     let carritoProdu: Product[] = [];
 
@@ -88,9 +89,17 @@ function mostrarValorCarrito() {
         carritoProdu = [];
     }
 
-    if (valorCarrito) {
-        valorCarrito.textContent = carritoProdu.length.toString();
+    if (spanCarrito) {
+        spanCarrito.textContent = carritoProdu.length.toString();
     }
+}
+
+function actualizarCarrito(nuevoCarrito?: Product[]): void {
+    if (nuevoCarrito) {
+        carrito = nuevoCarrito;
+    }
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarValorCarrito();
 }
 
 mostrarValorCarrito();
@@ -252,8 +261,7 @@ function crearControlesAgregar(disponible: boolean, producto: Product): HTMLElem
             for (let i = 0; i < cantidad; i++) {
                 carrito.push(producto);
             }
-            localStorage.setItem("carrito", JSON.stringify(carrito));
-            mostrarValorCarrito();
+            actualizarCarrito();
 
             // Reinicia `num = 0`, el texto y los botones `-` y `+`
             boxControles?.dispatchEvent(new Event("resetear-contador"));
@@ -267,7 +275,7 @@ function crearControlesAgregar(disponible: boolean, producto: Product): HTMLElem
                 mensajeDiv.style.display = 'none';
             }, 2000);
         }
-    })
+    });
 
     btnVolver.addEventListener("click", () => {
         const contProductos = document.querySelector(".cont-productos") as HTMLElement;
