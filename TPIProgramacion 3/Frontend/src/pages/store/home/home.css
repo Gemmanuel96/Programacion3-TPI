@@ -199,6 +199,9 @@ p {
     border-radius: 5px;
 }
 
+#items-productos .mensaje{
+    margin: auto;
+}
 
 /* Items del producto */
 
@@ -378,4 +381,8 @@ p {
     padding: 5px;
 }
 
+.mensaje-agregado{
+    padding: 5px 10px;
+    border-radius: 10px;
+}
 /* Caja del Producto */

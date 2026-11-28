@@ -2,92 +2,92 @@ import type { ICategorias } from "../../../types/Categorias";
 import type { Product } from "../../../types/Product";
 import { logout } from "../../../utils/auth";
 
-//Iniciamos un carrito si no existe
-if (!localStorage.getItem("carrito")) {
-    localStorage.setItem("carrito", JSON.stringify([]))
+// Iniciamos el carrito desde localStorage de forma segura
+let carrito: Product[] = [];
+
+try {
+    const guardado = localStorage.getItem("carrito");
+    carrito = guardado ? JSON.parse(guardado) : [];
+} catch {
+    carrito = [];
 }
 
-//Traemos los productos de la base de datos
+// Traemos los productos y categorías
 const resCategorias = await fetch("/data/categorias.json");
 const categorias: ICategorias[] = await resCategorias.json();
 
 const resProductos = await fetch("/data/productos.json");
 const productos: Product[] = await resProductos.json();
 
-
-
-//Evento para mostrar todas las categorias y filtrar productos por categoria
+// Evento para mostrar todas las categorías y filtrar productos por categoría
 function mostrarCategorias() {
     categorias.forEach(categoria => {
         crearCategoria(categoria);
     });
+
     const allProductos = document.querySelector<HTMLLIElement>("#all");
     allProductos?.addEventListener("click", () => {
-        // Quitar activo de todas
         const todas = document.querySelectorAll("#list-categorias li");
         todas.forEach(c => c.classList.remove("activo"));
 
-        // Marcar solo "Todos"
         allProductos.classList.add("activo");
-
-        // Mostrar todos los productos
         mostrarProductos(productos);
     });
-};
+}
 
 mostrarCategorias();
 
-
-function mostrarProductos(productos: Product[]) {
-
+function mostrarProductos(listaProductos: Product[]) {
     const contenedorProductos = document.querySelector<HTMLDivElement>("#items-productos");
 
     if (contenedorProductos) {
         contenedorProductos.innerHTML = "";
     }
 
-    // Recorremos y mostramos cada producto
-    productos.forEach(productos => {
-        const art = articulo(productos, categorias);
+    listaProductos.forEach(prod => {
+        const art = articulo(prod, categorias);
         contenedorProductos?.appendChild(art);
-    })
+    });
 }
 
 // Mostramos todos los productos al inicio
 mostrarProductos(productos);
 
-
-
-// 🔹 Evento de búsqueda en vivo
+// Evento de búsqueda en vivo
 const buscador = document.querySelector<HTMLInputElement>("#buscador");
-const contenedorProductos = document.querySelector('#productos-items');
+const contenedorBusqueda = document.querySelector<HTMLDivElement>("#items-productos");
 
 buscador?.addEventListener("input", () => {
     const texto = buscador.value.toLowerCase();
 
-    // Filtramos productos por coincidencia en nombre
-    const filtrados: Product[] = productos.filter((p: Product) => p.nombre.toLowerCase().includes(texto));
+    const filtrados: Product[] = productos.filter((p: Product) =>
+        p.nombre.toLowerCase().includes(texto)
+    );
 
-    if (filtrados.length === 0 && contenedorProductos) {
-        contenedorProductos.innerHTML = "";
+    if (filtrados.length === 0 && contenedorBusqueda) {
+        contenedorBusqueda.innerHTML = "";
         const cartel = document.createElement("h2");
         cartel.textContent = "No hay coincidencias en su búsqueda";
         cartel.classList.add("mensaje");
-        contenedorProductos.appendChild(cartel);
+        contenedorBusqueda.appendChild(cartel);
     } else {
         mostrarProductos(filtrados);
     }
-})
+});
 
-// 🔹 Función para mostrar alerta temporal al agregar producto
-
-
-// 🔹 Actualizamos el valor del carrito en la barra superior
+// Actualizamos el valor del carrito en la barra superior
 const valorCarrito = document.querySelector<HTMLSpanElement>("#valor-carrito");
 
 function mostrarValorCarrito() {
-    const carrito = localStorage.getItem("carrito");
-    const carritoProdu: Product[] = carrito ? JSON.parse(carrito) : [];
+    const guardadoLocal = localStorage.getItem("carrito");
+    let carritoProdu: Product[] = [];
+
+    try {
+        carritoProdu = guardadoLocal ? JSON.parse(guardadoLocal) : [];
+    } catch {
+        carritoProdu = [];
+    }
+
     if (valorCarrito) {
         valorCarrito.textContent = carritoProdu.length.toString();
     }
@@ -95,22 +95,15 @@ function mostrarValorCarrito() {
 
 mostrarValorCarrito();
 
-
-
-
-
-
-//Boton para salir de la sesion
+// Botón para salir de la sesión
 const btnSesion = document.querySelector<HTMLElement>("#btn-sesion");
 if (btnSesion) {
     btnSesion.addEventListener("click", () => {
         logout();
-    })
+    });
 }
 
 function renderPrincipal(producto: Product) {
-
-    //Traemos los elementos del DOM principales
     const contProductos = document.querySelector(".cont-productos") as HTMLElement;
     const contCategorias = document.querySelector(".cont-categorias") as HTMLElement;
     const render = document.querySelector(".render-producto") as HTMLElement;
@@ -119,14 +112,11 @@ function renderPrincipal(producto: Product) {
     contCategorias.style.display = 'none';
     render.style.display = 'flex';
 
-
-    //Traemos los elementos del DOM para renderizar el producto
     const renderImagen = document.querySelector<HTMLImageElement>(".render-img");
     const renderInfo = document.querySelector<HTMLDivElement>(".render-info");
     const informacion = document.querySelector<HTMLDivElement>(".informacion") as HTMLDivElement;
     const controles = document.querySelector<HTMLDivElement>(".controles");
 
-    //Renderizamos la imagen del producto
     if (renderImagen) {
         renderImagen.innerHTML = "";
         const imagen: HTMLImageElement = crearElemento('img', 'imagen') as HTMLImageElement;
@@ -134,7 +124,6 @@ function renderPrincipal(producto: Product) {
         renderImagen.appendChild(imagen);
     }
 
-    //Renderizamos la informacion del producto
     if (informacion && controles) {
         informacion.innerHTML = "";
         const titulo = crearElemento('h3', 'titulo', producto.nombre);
@@ -144,47 +133,34 @@ function renderPrincipal(producto: Product) {
         disponible.style.backgroundColor = producto.disponible ? 'green' : 'red';
         informacion.append(titulo, disponible, descripcion, precio);
 
-
         controles.innerHTML = "";
         const control = crearControles(producto.disponible);
-        const control1 = crearControlesAgregar(producto.disponible);
+        const control1 = crearControlesAgregar(producto.disponible, producto);
         controles.append(control, control1);
 
         renderInfo?.append(informacion, controles);
-
     }
-
-
-    //Renderizamos los controles del producto
 
     if (renderInfo && renderImagen) {
         render?.append(renderImagen, renderInfo);
     }
-
-
 }
 
-
-//FUnciones
+// Funciones auxiliares
 function crearCategoria(categoria: ICategorias) {
-
     const listaCategorias = document.querySelector('#list-categorias');
 
     const li = crearElemento('li', "", categoria.nombre);
     listaCategorias?.append(li);
 
-    li?.addEventListener("click", (Event: MouseEvent) => {
+    li?.addEventListener("click", (event: MouseEvent) => {
+        event.preventDefault();
 
-        Event.preventDefault();
-
-        // 🔹 Quitar activo de todas
         const todas = document.querySelectorAll("#list-categorias li");
         todas.forEach(c => c.classList.remove("activo"));
 
-        // 🔹 Marcar solo la clickeada
         li.classList.add("activo");
 
-        // 🔹 Filtrar productos
         const contenedor = document.querySelector<HTMLDivElement>("#items-productos");
         const categoriaFiltro = categoria.nombre;
 
@@ -199,9 +175,7 @@ function crearCategoria(categoria: ICategorias) {
             contenedor.innerHTML = "";
             mostrarProductos(filtrados);
         }
-    })
-
-
+    });
 }
 
 function crearElemento(tag: string, clase?: string, texto?: string): HTMLElement {
@@ -211,7 +185,7 @@ function crearElemento(tag: string, clase?: string, texto?: string): HTMLElement
     return elemento;
 }
 
-//Funcion de agregar o eliminar elemento
+// Función de agregar o eliminar cantidad
 function crearControles(disponible: boolean): HTMLElement {
     const box = crearElemento('div', 'boxControles');
     const btnSub = crearElemento('button', 'btnControl', '-') as HTMLButtonElement;
@@ -222,8 +196,6 @@ function crearControles(disponible: boolean): HTMLElement {
 
     const actualizarEstado = () => {
         valor.textContent = String(num);
-        // Si no está disponible, ambos quedan deshabilitados;
-        // si está disponible, '-' se deshabilita cuando num es 0.
         btnAdd.disabled = !disponible;
         btnSub.disabled = !disponible || num <= 0;
     };
@@ -240,30 +212,64 @@ function crearControles(disponible: boolean): HTMLElement {
         actualizarEstado();
     });
 
+    // Reinicia el contador interno y actualiza el DOM
+    box.addEventListener('resetear-contador', () => {
+        num = 0;
+        actualizarEstado();
+    });
+
     actualizarEstado();
     box.append(btnSub, valor, btnAdd);
     return box;
 }
 
-function crearControlesAgregar(disponible:boolean): HTMLElement {
+function crearControlesAgregar(disponible: boolean, producto: Product): HTMLElement {
     const box = crearElemento('div', 'boxControlesAgregar');
     const btnAgregar = crearElemento('button', 'btnAgregar', 'Agregar a carrito') as HTMLButtonElement;
     const btnVolver = crearElemento('button', 'btnVolver', 'Volver') as HTMLButtonElement;
 
-    if(!disponible){
+    const mensajeDiv = crearElemento('div', 'mensaje-agregado', 'agregado al carrito');
+    mensajeDiv.style.display = 'none';
+    mensajeDiv.style.backgroundColor = 'green';
+    mensajeDiv.style.color = 'white';
+
+    if (!disponible) {
         btnAgregar.disabled = true;
     }
 
-    box.append(btnAgregar, btnVolver);
+    box.append(btnAgregar, btnVolver, mensajeDiv);
 
-    btnAgregar.addEventListener("click", () =>{
+    let timeoutId: number | undefined;
 
+    btnAgregar.addEventListener("click", () => {
+        if (!disponible) return;
+
+        const boxControles = document.querySelector(".render-producto .boxControles") as HTMLElement | null;
+        const valorSpan = boxControles?.querySelector(".valor") as HTMLElement | null;
+        const cantidad = valorSpan ? Number(valorSpan.textContent) : 1;
+
+        if (cantidad > 0) {
+            for (let i = 0; i < cantidad; i++) {
+                carrito.push(producto);
+            }
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+            mostrarValorCarrito();
+
+            // Reinicia `num = 0`, el texto y los botones `-` y `+`
+            boxControles?.dispatchEvent(new Event("resetear-contador"));
+
+            // Muestra el div verde
+            mensajeDiv.textContent = '✅ Agregado al carrito';
+            mensajeDiv.style.display = 'block';
+
+            window.clearTimeout(timeoutId);
+            timeoutId = window.setTimeout(() => {
+                mensajeDiv.style.display = 'none';
+            }, 2000);
+        }
     })
 
-
-    //Accion de Boton Volver
     btnVolver.addEventListener("click", () => {
-
         const contProductos = document.querySelector(".cont-productos") as HTMLElement;
         const contCategorias = document.querySelector(".cont-categorias") as HTMLElement;
         const render = document.querySelector(".render-producto") as HTMLElement;
@@ -271,41 +277,33 @@ function crearControlesAgregar(disponible:boolean): HTMLElement {
         contProductos.style.display = 'flex';
         contCategorias.style.display = 'block';
         render.style.display = 'none';
-
-    })
+    });
 
     return box;
 }
 
-
 function articulo(producto: Product, categorias: ICategorias[]): HTMLElement {
-
     const articulo = crearElemento('article', 'card');
 
-    // Caja de imagen
     const boxImagen = crearElemento('div', 'box-imagen');
     articulo.appendChild(boxImagen);
     const imagen: HTMLImageElement = crearElemento('img', 'imagen') as HTMLImageElement;
     imagen.src = producto.imagen;
     boxImagen.appendChild(imagen);
 
-
-    // Caja de detalles
     const boxCaracteristicas = crearElemento('div', 'box-caracteristicas');
     const textoCategoria = producto.categorias
         .map((catId: any) => {
             const cat = categorias.find(c => c.id === catId);
             return cat?.nombre;
         })
-        .join(", ")
+        .join(", ");
 
     const categoria = crearElemento('p', 'categoria', textoCategoria);
     const titulo = crearElemento('h3', 'titulo', producto.nombre);
     const descripcion = crearElemento('p', 'descripcion', producto.descripcion);
     boxCaracteristicas.append(categoria, titulo, descripcion);
 
-
-    //Box de precio y disponibilidad
     const boxDetalles = crearElemento('div', 'box-detalles');
     const textoPrecio = `$${producto.precio}`;
     const precio = crearElemento('p', 'precio', textoPrecio);
@@ -315,19 +313,17 @@ function articulo(producto: Product, categorias: ICategorias[]): HTMLElement {
     if (producto.disponible) {
         disponible = crearElemento('p', 'disponible', 'Disponible') as HTMLElement;
         disponible.style.backgroundColor = 'green';
-
     } else {
         disponible = crearElemento('p', 'disponible', 'No disponible') as HTMLElement;
         disponible.style.backgroundColor = 'red';
     }
-    boxDetalles.append(precio, disponible);
 
+    boxDetalles.append(precio, disponible);
     articulo.append(boxImagen, boxCaracteristicas, boxDetalles);
 
     imagen.addEventListener('click', () => {
         renderPrincipal(producto);
-    })
+    });
 
     return articulo;
 }
-
