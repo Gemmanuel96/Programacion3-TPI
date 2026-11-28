@@ -139,24 +139,28 @@ function renderPrincipal(producto: Product) {
         informacion.innerHTML = "";
         const titulo = crearElemento('h3', 'titulo', producto.nombre);
         const descripcion = crearElemento('p', 'descripcion', producto.descripcion);
-        const precio = crearElemento('p', 'precio', `$${producto.precio}`);
-        informacion.append(titulo, descripcion, precio);
+        const precio = crearElemento('p', 'precio', `$ ${producto.precio}`);
+        const disponible = crearElemento('p', 'disponible', producto.disponible ? 'Disponible' : 'No disponible');
+        disponible.style.backgroundColor = producto.disponible ? 'green' : 'red';
+        informacion.append(titulo, disponible, descripcion, precio);
+
 
         controles.innerHTML = "";
-        const control = crearControles();
-        const control1 = crearControlesAgregar();
+        const control = crearControles(producto.disponible);
+        const control1 = crearControlesAgregar(producto.disponible);
         controles.append(control, control1);
 
-        renderInfo?.append(informacion,controles);
+        renderInfo?.append(informacion, controles);
 
     }
+
 
     //Renderizamos los controles del producto
 
-    if(renderInfo && renderImagen) {
+    if (renderInfo && renderImagen) {
         render?.append(renderImagen, renderInfo);
     }
-    
+
 
 }
 
@@ -208,19 +212,31 @@ function crearElemento(tag: string, clase?: string, texto?: string): HTMLElement
 }
 
 //Funcion de agregar o eliminar elemento
-function crearControles(): HTMLElement {
+function crearControles(disponible: boolean): HTMLElement {
     const box = crearElemento('div', 'boxControles');
-    const btnAdd = crearElemento('button', 'btnControl', '+');
+    const btnAdd = crearElemento('button', 'btnControl', '-') as HTMLButtonElement;
     const valor = crearElemento('span', 'valor', '0');
-    const btnSub = crearElemento('button', 'btnControl', '-');
+    const btnSub = crearElemento('button', 'btnControl', '+') as HTMLButtonElement;
+
+
+    if (!disponible) {
+        btnAdd.disabled = true;
+        btnSub.disabled = true;
+    }
+
     box.append(btnAdd, valor, btnSub);
     return box;
 }
 
-function crearControlesAgregar(): HTMLElement {
+function crearControlesAgregar(disponible:boolean): HTMLElement {
     const box = crearElemento('div', 'boxControlesAgregar');
-    const btnAgregar = crearElemento('button', 'btnAgregar', 'Agregar a carrito');
-    const btnVolver = crearElemento('button', 'btnVolver', 'Volver');
+    const btnAgregar = crearElemento('button', 'btnAgregar', 'Agregar a carrito') as HTMLButtonElement;
+    const btnVolver = crearElemento('button', 'btnVolver', 'Volver') as HTMLButtonElement;
+
+    if(!disponible){
+        btnAgregar.disabled = true;
+    }
+
     box.append(btnAgregar, btnVolver);
 
     btnVolver.addEventListener("click", () => {
