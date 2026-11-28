@@ -214,17 +214,34 @@ function crearElemento(tag: string, clase?: string, texto?: string): HTMLElement
 //Funcion de agregar o eliminar elemento
 function crearControles(disponible: boolean): HTMLElement {
     const box = crearElemento('div', 'boxControles');
-    const btnAdd = crearElemento('button', 'btnControl', '-') as HTMLButtonElement;
+    const btnSub = crearElemento('button', 'btnControl', '-') as HTMLButtonElement;
     const valor = crearElemento('span', 'valor', '0');
-    const btnSub = crearElemento('button', 'btnControl', '+') as HTMLButtonElement;
+    const btnAdd = crearElemento('button', 'btnControl', '+') as HTMLButtonElement;
 
+    let num = 0;
 
-    if (!disponible) {
-        btnAdd.disabled = true;
-        btnSub.disabled = true;
-    }
+    const actualizarEstado = () => {
+        valor.textContent = String(num);
+        // Si no está disponible, ambos quedan deshabilitados;
+        // si está disponible, '-' se deshabilita cuando num es 0.
+        btnAdd.disabled = !disponible;
+        btnSub.disabled = !disponible || num <= 0;
+    };
 
-    box.append(btnAdd, valor, btnSub);
+    btnAdd.addEventListener('click', () => {
+        if (!disponible) return;
+        num += 1;
+        actualizarEstado();
+    });
+
+    btnSub.addEventListener('click', () => {
+        if (!disponible || num <= 0) return;
+        num -= 1;
+        actualizarEstado();
+    });
+
+    actualizarEstado();
+    box.append(btnSub, valor, btnAdd);
     return box;
 }
 
@@ -239,6 +256,12 @@ function crearControlesAgregar(disponible:boolean): HTMLElement {
 
     box.append(btnAgregar, btnVolver);
 
+    btnAgregar.addEventListener("click", () =>{
+
+    })
+
+
+    //Accion de Boton Volver
     btnVolver.addEventListener("click", () => {
 
         const contProductos = document.querySelector(".cont-productos") as HTMLElement;
