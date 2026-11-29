@@ -360,7 +360,7 @@ function articulo(producto: Product, categorias: ICategorias[]): HTMLElement {
 
 
 
-const initPage = () => {
+const initPage = ()  => {
     console.log("inicio de pagina");
     checkAuhtUser(
         "/src/pages/auth/login/login.html",
