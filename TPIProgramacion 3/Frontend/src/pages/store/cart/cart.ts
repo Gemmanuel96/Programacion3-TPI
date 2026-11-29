@@ -1,5 +1,6 @@
 import type { Product } from "../../../types/Product";
 import { logout } from "../../../utils/auth";
+import { navigate } from "../../../utils/navigate";
 //Traemos del localStorage el carrito
 const carrito = localStorage.getItem("carrito");
 const productosCarrito: Product[] = carrito ? JSON.parse(carrito) : [];
@@ -9,7 +10,12 @@ console.log(productosCarrito);
 // 🔹 Agrupación de productos por id usando reduce
 const agrupados: Product[] = agruparProductos(productosCarrito);
 
+const mensaje = document.querySelector(".mensaje") as HTMLElement;
+const main = document.querySelector(".main")
 
+if(productosCarrito.length === 0 && mensaje && main){
+    mostrarCarrito();
+}
 
 
 //------------------------------------------------------------------------------
@@ -128,10 +134,16 @@ function agregarProducto(prod: Product) {
 }
 
 function eliminarProducto(prod: Product) {
+    const carrito = document.querySelector(".carrito-box");
     const index = productosCarrito.findIndex(p => p.id === prod.id);
     if (index !== -1) {
-        agrupados.splice(index, 1);
+        productosCarrito.splice(index,1);
         localStorage.setItem("carrito", JSON.stringify(productosCarrito));
+    }
+
+    if(carrito){
+        carrito.innerHTML = "";
+        mostrarCarrito();
     }
 }
 
@@ -152,32 +164,22 @@ function calcularTotal(): number {
 
 
 function mostrarTotal() {
-    const subTotal = document.querySelector<HTMLElement>("#subtotal");
+    const subtotal = document.querySelector<HTMLElement>("#subtotal");
     const total = document.querySelector<HTMLElement>("#total");
 
-    if (subTotal && total) {
+    if (subtotal && total) {
         // Limpiamos antes de renderizar
-        subTotal.innerHTML = "";
+        subtotal.innerHTML = "";
         total.innerHTML = "";
 
         // Subtotal
-        const precio = document.createElement("p");
-        const p = document.createElement("p");
-        p.textContent = "Subtotal";
-        precio.textContent = "$ " + calcularTotal().toString();
-        subTotal.appendChild(p);
-        subTotal.appendChild(precio);
+        const sub = calcularTotal();
+        subtotal.textContent = String("$ " + sub);
+
 
         // Total
-        const precioTotal = document.createElement("p");
-        const t = document.createElement("p");
-        precioTotal.textContent = "$ " + calcularTotal().toString();
-        precioTotal.style.fontWeight = "600";
-        t.textContent = "Total";
-        t.style.fontWeight = "600";
-        t.style.fontSize = "large";
-        total.appendChild(t);
-        total.appendChild(precioTotal);
+        const totalPrecio = calcularTotal() + 500;
+        total.textContent = String("$ " + totalPrecio);
     }
 }
 
@@ -188,3 +190,5 @@ function crearElemento(tag: string, clase?: string, texto?: string): HTMLElement
     if (texto) elemento.textContent = texto;
     return elemento;
 }
+
+mostrarTotal(); 

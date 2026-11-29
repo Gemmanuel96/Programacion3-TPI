@@ -187,15 +187,74 @@ main {
 }
 
 .total-box{
+    display: flex;
+    flex-direction: column;
     width: 25em;
-    height: 80%;
+    height: 60%;
     margin-top: 15px;
     background-color:var(--color-blanco);
     border-radius:15px ;
     border: var(--color-borde) solid;
+    gap: 30px;
 
 }
+.total-box .uno{
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px;
+}
 
+.uno p{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    border-bottom: var(--color-borde) solid 2px;
+    margin-bottom:5px ;
+    padding-bottom: 5px;
+}
+
+.uno .total{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    border-top: var(--color-primario) solid 2px;
+    padding-top: 10px;
+    color: #ff4500;
+}
+
+
+.total-box .dos{
+    display: flex;
+    gap: 15px;
+    flex-direction: column;
+    height: 30%;
+    padding: 15px;
+}
+
+.total-box .dos button{
+    padding: 5px;
+    font-size: larger;
+    border: var(--color-borde) solid 1px;
+    color: var(--color-blanco);
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.dos button:nth-child(1){
+    background-color:var(--color-primario);
+}
+.dos button:nth-child(1):hover{
+    background-color:#d41c1cdd;
+}
+
+.dos button:nth-child(2){
+    background-color:crimson;
+}
+.dos button:nth-child(2):hover{
+    background-color:rgb(182, 16, 49);
+}
 
 /* ------------------------ */
 /* Mensaje en pantalla */
