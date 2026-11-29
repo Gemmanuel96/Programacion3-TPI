@@ -8,9 +8,24 @@
 </head>
 
 <body>
-    <h1>Hola desde la vista de admin</h1>
-    <button id="logoutButton">Logout</button>
-    <script type="module" src="./home.ts"></script>
+
+    <!-- Header con links al carrito y al catalogo -->
+    <header>
+
+        <h1>🍕 Food Store</h1>
+
+        <nav>
+            <a href="../home/home.html" id="inicio">Inicio</a>
+            <a href="../../client/home/home.html">Mi Usuario</a>
+            <a href="../../client/home/home.html">Mis pedidos</a>
+            <a href="../cart/cart.html">Carrito 🛒 <span id="valor-carrito"
+                    style="text-align: center; background-color: darkorange;border-radius: 10px; display: inline-flex;color: white;">0</span></a>
+        </nav>
+
+        <button id="btn-sesion">Cerrar Sesion ⛔</button>
+
+    </header>
+
 </body>
 
 
