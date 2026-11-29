@@ -1,6 +1,8 @@
 import type { ICategorias } from "../../../types/Categorias";
+import type { IUser } from "../../../types/IUser";
 import type { Product } from "../../../types/Product";
 import { logout } from "../../../utils/auth";
+import { getUSer } from "../../../utils/localStorage";
 
 // Iniciamos el carrito desde localStorage de forma segura
 let carrito: Product[] = [];
@@ -11,6 +13,25 @@ try {
 } catch {
     carrito = [];
 }
+
+let usuario:IUser|null;
+
+try{
+    const user = getUSer();
+    usuario = user ? JSON.parse(user) : null;
+}catch{
+    usuario = null;
+}
+
+console.log(usuario);
+
+const nombreUser = document.querySelector("#usuario");
+
+if (nombreUser && usuario){
+    nombreUser.textContent = usuario?.nombreCompleto;
+
+} 
+
 
 // Traemos los productos y categorías
 const resCategorias = await fetch("/data/categorias.json");

@@ -319,7 +319,7 @@ p {
 .render-info {
     display: flex;
     padding: 12px;
-    width: 30%;
+    width: 35%;
     align-items: start;
     flex-direction: column;
     gap: 1em;

@@ -17,7 +17,7 @@
             <a href="../home/home.html">Inicio</a>
             <a href="../../client/home/home.html">Mis Pedidos</a>
             <a href="../home/home.html">Tienda</a>
-            <a href="../../client/home/home.html">Mi Usuario</a>
+            <a href="../../client/home/home.html" id="usuario">Mi Usuario</a>
         </nav>
 
         <button id="btn-sesion">⛔Cerrar Sesion</button>
@@ -68,6 +68,51 @@
 
 
     </main>
+
+    <div id="modal-pedido" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Completar Pedido</h2>
+                <button type="button" id="btn-cerrar-modal" aria-label="Cerrar">&times;</button>
+            </div>
+
+            <form id="form-pedido">
+                <div class="campo">
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" type="tel" placeholder="Ej: +54 9 261 123-4567" required />
+                </div>
+
+                <div class="campo">
+                    <label for="direccion">Dirección de Entrega</label>
+                    <textarea id="direccion" placeholder="Calle, número, piso, depto" required></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="metodo-pago">Método de Pago</label>
+                    <select id="metodo-pago" required>
+                        <option value="">Seleccione un método</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="tarjeta">Tarjeta</option>
+                        <option value="transferencia">Transferencia</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="notas">Notas adicionales (opcional)</label>
+                    <textarea id="notas" placeholder="Instrucciones especiales, timbre, etc."></textarea>
+                </div>
+
+                <hr class="modal-divisor" />
+
+                <div class="modal-total">
+                    <span>Total a pagar:</span>
+                    <strong id="modal-total-monto">$0.00</strong>
+                </div>
+
+                <button type="submit" class="btn-confirmar">Confirmar Pedido</button>
+            </form>
+        </div>
+    </div>
 
     <script type="module" src="cart.ts"></script>
 </body>
