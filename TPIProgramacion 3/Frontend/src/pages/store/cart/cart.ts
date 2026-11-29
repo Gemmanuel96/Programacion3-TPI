@@ -1,5 +1,5 @@
 
-import type { IUser } from "../../../types/IUser";
+import type { IUser } from "../../../types/IUsuario";
 import type { Product } from "../../../types/Product";
 import { logout } from "../../../utils/auth";
 import { getUSer } from "../../../utils/localStorage";

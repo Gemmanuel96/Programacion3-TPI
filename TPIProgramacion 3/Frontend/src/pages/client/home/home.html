@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -16,12 +16,10 @@
 
         <nav>
             <a href="../../store/home/home.html">Inicio</a>
-
-            <a href="#">Mis pedidos</a>
             <a href="../../store/cart/cart.html">Carrito🛒 <span>0</span></a>
         </nav>
 
-        <button id="btn-sesion">Cerrar Sesion ⛔</button>
+        <button type="button" id="btn-sesion">Cerrar Sesion ⛔</button>
 
     </header>
 
@@ -31,7 +29,9 @@
             <select id="filtro-estado" aria-label="Filtrar pedidos por estado">
                 <option value="todos">Todos</option>
                 <option value="PENDIENTE">Pendiente</option>
+                <option value="EN_PREPARACION">En preparación</option>
                 <option value="CONFIRMADO">Confirmado</option>
+                <option value="ENTREGADO">Entregado</option>
                 <option value="TERMINADO">Terminado</option>
                 <option value="CANCELADO">Cancelado</option>
             </select>
@@ -39,7 +39,7 @@
 
         <div id="orders-empty" class="orders-empty" style="display: none;">
             <p>Todavía no tenés pedidos realizados.</p>
-            <a href="/src/pages/store/home/index.html" class="btn-volver-tienda">Ir al catálogo</a>
+            <a href="../../store/home/home.html" class="btn-volver-tienda">Ir al catálogo</a>
         </div>
 
         <div id="orders-list" class="orders-list"></div>
@@ -55,6 +55,7 @@
             <div id="modal-order-body"></div>
         </div>
     </div>
+
     <script type="module" src="./home.ts"></script>
 </body>
 

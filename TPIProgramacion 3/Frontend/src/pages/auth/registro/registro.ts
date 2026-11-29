@@ -1,5 +1,5 @@
 import { navigate } from "../../../utils/navigate";
-import type { IUser } from "../../../types/IUser";
+import type { IUser } from "../../../types/IUsuario";
 import type { Rol } from "../../../types/Rol";
 
 

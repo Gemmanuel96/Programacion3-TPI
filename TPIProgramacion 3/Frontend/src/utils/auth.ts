@@ -1,4 +1,4 @@
-import type { IUser } from "../types/IUser";
+import type { IUser } from "../types/IUsuario";
 import type { Rol } from "../types/Rol";
 import { getUSer, removeUser } from "./localStorage";
 import { navigate } from "./navigate";

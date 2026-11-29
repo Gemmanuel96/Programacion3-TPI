@@ -8,7 +8,6 @@
     --color-borde: #ddd;
     --color-focus: #ff4500;
 }
-
 * {
     padding: 0;
     margin: 0;
@@ -16,10 +15,7 @@
     font-family: 'Montserrat', sans-serif;
 }
 
-body {
-    height: 100vh;
-    width: 100vw;
-}
+
 
 /*HEADER*/
 header {
@@ -78,8 +74,17 @@ header button:focus {
     color: var(--color-blanco);
 }
 
-/* Main */
 
+#btn-sesion {
+    background-color: #d1d5db;
+    color: #111827;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
 
 .orders-page {
     max-width: 1120px;
@@ -118,41 +123,35 @@ header button:focus {
     gap: 16px;
 }
 
-.order-card {
+.pedido-card {
     background-color: #ffffff;
     border-radius: 10px;
     padding: 20px 24px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.order-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
-}
-
-.order-card-head {
+.pedido-cabecera {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
 }
 
-.order-id {
+.pedido-numero {
     margin: 0 0 4px;
     font-size: 1rem;
     font-weight: 700;
     color: #111827;
 }
 
-.order-date {
+.pedido-fecha {
     margin: 0;
     font-size: 0.85rem;
     color: #6b7280;
 }
 
-.badge {
+.pedido-estado {
     padding: 6px 14px;
     border-radius: 999px;
     font-size: 0.72rem;
@@ -160,27 +159,27 @@ header button:focus {
     text-transform: uppercase;
 }
 
-.badge-pendiente {
+.estado-pendiente {
     background-color: #fde6b4;
     color: #d98a1c;
 }
 
-.badge-confirmado {
+.estado-confirmado {
     background-color: #dbeafe;
     color: #1d4ed8;
 }
 
-.badge-terminado {
+.estado-terminado {
     background-color: #dcfce7;
     color: #15803d;
 }
 
-.badge-cancelado {
+.estado-cancelado {
     background-color: #fee2e2;
     color: #b91c1c;
 }
 
-.order-items-preview {
+.pedido-detalles {
     list-style: none;
     margin: 14px 0;
     padding: 12px 0;
@@ -188,24 +187,24 @@ header button:focus {
     border-bottom: 1px solid #f1f3f5;
 }
 
-.order-items-preview li {
+.detalle-item {
     font-size: 0.88rem;
     color: #4b5563;
     margin-bottom: 4px;
 }
 
-.order-card-foot {
+.pedido-pie {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.order-count {
+.pedido-cantidad {
     font-size: 0.85rem;
     color: #6b7280;
 }
 
-.order-total {
+.pedido-total {
     font-size: 1.05rem;
     font-weight: 700;
     color: #e05a2b;
@@ -214,7 +213,7 @@ header button:focus {
 .orders-empty {
     background-color: #ffffff;
     border-radius: 10px;
-    padding: 36px 24px;
+    padding: 32px 24px;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
@@ -242,7 +241,7 @@ header button:focus {
     z-index: 1000;
 }
 
-.modal-overlay.open {
+.modal-overlay.activo {
     display: flex;
 }
 
@@ -250,7 +249,7 @@ header button:focus {
     background-color: #ffffff;
     border-radius: 10px;
     width: 100%;
-    max-width: 520px;
+    max-width: 500px;
     padding: 24px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
@@ -259,13 +258,12 @@ header button:focus {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .modal-top h2 {
     margin: 0;
     font-size: 1.15rem;
-    color: #111827;
 }
 
 #btn-close-order-modal {
@@ -274,4 +272,31 @@ header button:focus {
     font-size: 1.5rem;
     cursor: pointer;
     color: #6b7280;
+}
+
+.modal-dato {
+    margin: 6px 0;
+    font-size: 0.9rem;
+}
+
+.modal-subtitulo {
+    margin: 14px 0 8px;
+    font-size: 0.95rem;
+}
+
+.modal-lista-productos {
+    margin: 0 0 14px;
+    padding-left: 18px;
+}
+
+.modal-producto-item {
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+}
+
+.modal-total-final {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #e05a2b;
 }

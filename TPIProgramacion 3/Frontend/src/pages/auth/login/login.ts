@@ -1,46 +1,49 @@
 import { saveUser } from "../../../utils/localStorage";
 import { navigate } from "../../../utils/navigate";
-import type { IUser } from "../../../types/IUser";
+import type { IUser } from "../../../types/IUsuario";
+import type { UsuarioDTO } from "../../../types/UsuarioDto";
 
-//Traemos los Usuario de la base de datos
+// Traemos los usuarios desde el JSON estático
 const respUsuario = await fetch("/data/usuarios.json");
-const usuarios:IUser[] = await respUsuario.json();
-
-
+const usuarios: IUser[] = await respUsuario.json();
 
 const form = document.querySelector<HTMLFormElement>("#formulario");
 
 form?.addEventListener("submit", (event: SubmitEvent) => {
-
   event.preventDefault();
 
-  //Traemos los datos del formulario
+  // Capturamos los datos del formulario
   const formElement = event.currentTarget as HTMLFormElement;
   const formData = new FormData(formElement);
 
-  //Capturamos los datos de los inputs
-  const inputImail = formData.get("email") as string;
-  const inputContrasenia = formData.get("contrasenia") as string;
+  const inputEmail = (formData.get("email") as string | null)?.trim() ?? "";
+  const inputContrasenia = (formData.get("contrasenia") as string | null) ?? "";
 
-  const usuarioEncontrado = usuarios.find((u: IUser) => u.email === inputImail && u.contrasenia === inputContrasenia);
-
-  //Si encuentra el usuario, verificamos el rol y lo redireccionara a la pagina principal de usuario o admin
+  const usuarioEncontrado = usuarios.find(
+    (u: IUser) => u.email === inputEmail && u.contrasenia === inputContrasenia
+  );
 
   if (usuarioEncontrado) {
-    saveUser(usuarioEncontrado);
+    // Mapeamos al DTO excluyendo la contraseña antes de persistir la sesión
+    const user: UsuarioDTO = {
+      nombre: usuarioEncontrado.nombreCompleto,
+      email: usuarioEncontrado.email,
+      rol: usuarioEncontrado.rol,
+    };
 
-    if(usuarioEncontrado.rol === "admin"){
+    saveUser(user);
+
+    if (user.rol === "admin") {
+      alert("Iniciando sesión");
       navigate("/src/pages/admin/home/home.html");
-      alert("Iniciando sesion");
-
-    }else if(usuarioEncontrado.rol ==="client"){
+    } else if (user.rol === "client") {
+      alert("Iniciando sesión");
       navigate("/src/pages/store/home/home.html");
-      alert("Iniciando sesion")
-    } 
-
-  }else{
-    alert("Email o contraseña incorrecta")!
-    formElement.reset;
+    } else {
+      alert("Rol de usuario no reconocido");
+    }
+  } else {
+    alert("Email o contraseña incorrecta");
+    formElement.reset();
   }
-  
 });

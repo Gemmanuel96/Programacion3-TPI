@@ -1,7 +1,8 @@
 import type { ICategorias } from "../../../types/Categorias";
-import type { IUser } from "../../../types/IUser";
+import type { IUser } from "../../../types/IUsuario";
 import type { Product } from "../../../types/Product";
-import { logout } from "../../../utils/auth";
+import type { UsuarioDTO } from "../../../types/UsuarioDto";
+import { checkAuhtUser, logout } from "../../../utils/auth";
 import { getUSer } from "../../../utils/localStorage";
 
 // Iniciamos el carrito desde localStorage de forma segura
@@ -14,12 +15,12 @@ try {
     carrito = [];
 }
 
-let usuario:IUser|null;
+let usuario: UsuarioDTO| null;
 
-try{
+try {
     const user = getUSer();
     usuario = user ? JSON.parse(user) : null;
-}catch{
+} catch {
     usuario = null;
 }
 
@@ -27,10 +28,10 @@ console.log(usuario);
 
 const nombreUser = document.querySelector("#usuario");
 
-if (nombreUser && usuario){
-    nombreUser.textContent = usuario?.nombreCompleto;
+if (nombreUser && usuario) {
+    nombreUser.textContent = String(usuario?.nombre);
 
-} 
+}
 
 
 // Traemos los productos y categorías
@@ -180,7 +181,7 @@ function renderPrincipal(producto: Product) {
 function crearCategoria(categoria: ICategorias) {
     const listaCategorias = document.querySelector('#list-categorias');
 
-    const li = crearElemento('li', "", categoria.nombre);
+    const li = crearElemento('li', "", String(categoria.nombre));
     listaCategorias?.append(li);
 
     li?.addEventListener("click", (event: MouseEvent) => {
@@ -356,3 +357,15 @@ function articulo(producto: Product, categorias: ICategorias[]): HTMLElement {
 
     return articulo;
 }
+
+
+
+const initPage = () => {
+    console.log("inicio de pagina");
+    checkAuhtUser(
+        "/src/pages/auth/login/login.html",
+        "/src/pages/admin/adminHome/adminHome.html",
+        "client"
+    );
+};
+initPage();
