@@ -1,44 +1,27 @@
 [
     {
         "id": 1,
-        "eliminado": false,
-        "createdAt": "2024-01-15T10:00:00",
-        "nombre": "Pizzas",
-        "descripcion": "Pizzas artesanales con masa fresca"
+        "nombre": "Hamburguesas",
+        "descripcion": "Hamburguesas artesanales con carne premium"
     },
     {
         "id": 2,
-        "eliminado": false,
-        "createdAt": "2024-01-15T10:05:00",
-        "nombre": "Hamburguesas",
-        "descripcion": "Hamburguesas gourmet con ingredientes frescos"
+        "nombre": "Pizzas",
+        "descripcion": "Pizzas al horno de barro"
     },
     {
         "id": 3,
-        "eliminado": false,
-        "createdAt": "2024-01-16T09:00:00",
-        "nombre": "Bebidas",
-        "descripcion": "Gaseosas, jugos y bebidas frías"
+        "nombre": "Empanadas",
+        "descripcion": "Empanadas caseras horneadas"
     },
     {
         "id": 4,
-        "eliminado": false,
-        "createdAt": "2024-01-16T09:30:00",
-        "nombre": "Postres",
-        "descripcion": "Tortas, helados y dulces artesanales"
+        "nombre": "Bebidas",
+        "descripcion": "Bebidas frías y calientes"
     },
     {
         "id": 5,
-        "eliminado": false,
-        "createdAt": "2024-01-17T08:00:00",
-        "nombre": "Empanadas",
-        "descripcion": "Empanadas horneadas y fritas de distintos sabores"
-    },
-    {
-        "id": 6,
-        "eliminado": false,
-        "createdAt": "2024-01-17T08:30:00",
-        "nombre": "Ensaladas",
-        "descripcion": "Ensaladas frescas y saludables"
+        "nombre": "Papas Fritas",
+        "descripcion": "Acompañamientos crujientes"
     }
 ]

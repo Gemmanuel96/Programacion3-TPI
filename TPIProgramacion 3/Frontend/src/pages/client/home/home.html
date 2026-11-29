@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="home.css">
-    <title>Document</title>
+    <title>👤 Mi Usuario</title>
 </head>
 
 <body>
@@ -24,8 +24,37 @@
         <button id="btn-sesion">Cerrar Sesion ⛔</button>
 
     </header>
-    <h1>Hola desde el cliente</h1>
-    <button id="logoutButton">Logout</button>
+
+    <main class="orders-page">
+        <div class="orders-header">
+            <h1>Mis Pedidos</h1>
+            <select id="filtro-estado" aria-label="Filtrar pedidos por estado">
+                <option value="todos">Todos</option>
+                <option value="PENDIENTE">Pendiente</option>
+                <option value="CONFIRMADO">Confirmado</option>
+                <option value="TERMINADO">Terminado</option>
+                <option value="CANCELADO">Cancelado</option>
+            </select>
+        </div>
+
+        <div id="orders-empty" class="orders-empty" style="display: none;">
+            <p>Todavía no tenés pedidos realizados.</p>
+            <a href="/src/pages/store/home/index.html" class="btn-volver-tienda">Ir al catálogo</a>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+    </main>
+
+    <!-- Modal de detalle del pedido -->
+    <div id="order-detail-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h2 id="modal-order-title">Detalle del Pedido</h2>
+                <button type="button" id="btn-close-order-modal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div id="modal-order-body"></div>
+        </div>
+    </div>
     <script type="module" src="./home.ts"></script>
 </body>
 

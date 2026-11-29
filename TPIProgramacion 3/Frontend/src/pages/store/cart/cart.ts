@@ -20,6 +20,7 @@ if (productosCarrito.length === 0 && mensaje && main) {
     mostrarCarrito();
 }
 
+//Obtenemos el nombre del usuario 
 let usuario:IUser|null;
 
 try{
