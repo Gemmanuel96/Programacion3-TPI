@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="productDetail.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto - Food Store</title>
+</head>
+
+<body>
+
+    <!-- Header con links al carrito y al catalogo -->
+    <header>
+
+        <h1>🍕 Food Store</h1>
+
+        <nav>
+            <a href="../home/home.html" id="inicio">Inicio</a>
+            <a href="../../client/home/home.html">Mis pedidos</a>
+            <a href="../../client/home/home.html" id="usuario">Mi Usuario</a>
+            <a href="../cart/cart.html">Carrito 🛒 <span id="valor-carrito"
+                    style="text-align: center; background-color: darkorange;border-radius: 10px; display: inline-flex;color: white;">0</span></a>
+        </nav>
+
+        <button id="btn-sesion">Cerrar Sesion ⛔</button>
+
+    </header>
+
+    <!-- Main -->
+    <main id="main">
+        <section id="detalle-producto">
+            <!-- Acá renderDetalle() carga la imagen, datos y controles del producto -->
+        </section>
+    </main>
+
+    <script type="module" src="productDetail.ts"></script>
+</body>
+
+</html>

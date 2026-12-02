@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -26,46 +26,37 @@
 
     <main class="main">
 
-
         <!-- Productos -->
         <section class="container-uno">
-
-
-            <div class="carrito-box">
-
-
-            </div>
-
+            <div class="carrito-box"></div>
         </section>
 
         <!-- Total -->
         <section class="container-dos">
-
-
             <div class="total-box">
 
                 <div class="uno">
                     <h2>Resumen del pedido</h2>
 
                     <p>Subtotal: <span id="subtotal">$0</span></p>
-                    <p>Envio: <span>$500</span></p>
+                    <p>Envio: <span id="envio">$500</span></p>
 
-                    <h2 class="total">Total: <span id="total"></span></h2>
+                    <h2 class="total">Total: <span id="total">$0</span></h2>
                 </div>
 
                 <div class="dos">
-                    <button id="btn-proceder">Proceder al pago</button>
-                    <button id="btn-vaciar">Vaciar el carrito</button>
+                    <button type="button" id="btn-proceder">Proceder al pago</button>
+                    <button type="button" id="btn-vaciar">Vaciar el carrito</button>
                 </div>
 
             </div>
-
         </section>
 
-        <div class="mensaje">
+        <!-- Estado vacío -->
+        <div class="mensaje" style="display: none;">
             <h2>📛 No hay productos en tu carrito</h2>
+            <a href="../home/home.html" class="btn-ir-tienda">Ir a la tienda</a>
         </div>
-
 
     </main>
 
@@ -101,6 +92,8 @@
                     <label for="notas">Notas adicionales (opcional)</label>
                     <textarea id="notas" placeholder="Instrucciones especiales, timbre, etc."></textarea>
                 </div>
+
+                <p id="error-pedido" class="error-pedido" style="display: none;"></p>
 
                 <hr class="modal-divisor" />
 

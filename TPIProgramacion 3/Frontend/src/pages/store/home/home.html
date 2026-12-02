@@ -18,9 +18,10 @@
 
         <nav>
             <a href="../home/home.html" id="inicio">Inicio</a>
-            <a href="../../client/home/home.html">Mis pedidos</a>
-            <a href="../../client/home/home.html" id="usuario">Mi Usuario</a>
-            <a href="../cart/cart.html">Carrito 🛒 <span id="valor-carrito" style="text-align: center; background-color: darkorange;border-radius: 10px; display: inline-flex;color: white;">0</span></a>
+            <a href="../../client/home/orders.html">Mis pedidos</a>
+            <a href="#" id="usuario">Mi Usuario</a>
+            <a href="../cart/cart.html">Carrito 🛒 <span id="valor-carrito"
+                    style="text-align: center; background-color: darkorange;border-radius: 10px; display: inline-flex;color: white;">0</span></a>
         </nav>
 
         <button id="btn-sesion">Cerrar Sesion ⛔</button>
@@ -53,19 +54,16 @@
 
                 <div class="filtros">
                     <!-- Seleccionado por Ordenamiento -->
-                    <select name="" id="Ordenado">Ordenado por
-                        <option value="">A - Z</option>
-                        <option value="">Z - A</option>
-                        <option value="precio">Precio</option>
+                    <select name="" id="Ordenado">
+                        <option value="a-z">A - Z</option>
+                        <option value="z-a">Z - A</option>
                     </select>
 
-                    <select name="" id="Categoria">Categoria
-                        <option value="#">Filtrar</option>
-                        <option value="Hamburguesa">Hamburguesa</option>
-                        <option value="Pizza">Pizza</option>
-                        <option value="Empanada">Empanada</option>
-                        <option value="Bebida">Bebida</option>
-                        <option value="Papas Fritas">Papas Fritas</option>
+                    <!-- Orden por precio -->
+                    <select name="" id="Categoria">
+                        <option value="#">Precio</option>
+                        <option value="precio-asc">Precio ascendente</option>
+                        <option value="precio-desc">Precio descendente</option>
                     </select>
 
                 </div>
@@ -82,26 +80,6 @@
 
 
         </section>
-
-        <div class="render-producto">
-
-            <div class="render-img">
-                <!-- Imagen del producto -->
-            </div>
-
-            <div class="render-info">
-
-                <div class="informacion">
-                    <!-- Informacion del producto -->
-                </div>
-
-                <div class="controles">
-                    <!-- Controles del producto -->
-                </div>
-
-            </div>
-        </div>
-
 
     </main>
 

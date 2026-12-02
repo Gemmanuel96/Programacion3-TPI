@@ -1,0 +1,243 @@
+/* DETALLE DE PRODUCTO (#detalle-producto) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --color-primario: #ff6347;
+    --color-fondo: #f0f0f0;
+    --color-texto: #333;
+    --color-blanco: #fff;
+    --color-borde: #ddd;
+    --color-focus: #ff4500;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+
+/*HEADER*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-blanco);
+    padding: 0.5em;
+    height: 50px;
+    border-bottom: 2px var(--color-borde) solid;
+}
+
+header h1 {
+    font-size: 1.5em;
+    text-transform: uppercase;
+}
+
+header nav {
+    padding: 1em;
+}
+
+header nav a {
+    padding: 1em;
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 500;
+    transition: 200ms all ease-in-out;
+}
+
+header nav a:hover {
+    color: var(--color-primario);
+    transform: scale(1.5);
+
+}
+
+header nav a:focus {
+    color: var(--color-focus);
+}
+
+header button {
+    padding: 0.5em;
+    margin: 0 10px;
+    border-radius: 0.4em;
+    font-weight: 600;
+}
+
+header button:hover {
+    background-color: #ff6347;
+    transition: 300ms all ease-in-out;
+    color: var(--color-blanco);
+    font-weight: 600;
+}
+
+header button:focus {
+    background-color: #ff4500;
+    color: var(--color-blanco);
+}
+
+#btn-sesion {
+    background-color: #d1d5db;
+    color: #111827;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+main {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    /* background-color: blue; */
+}
+
+
+#detalle-producto {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    min-height: 80vh;
+    padding: 24px;
+    background-color: var(--color-fondo);
+}
+
+.detalle-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 480px;
+    width: 100%;
+    border: 4px solid var(--color-borde);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-blanco);
+}
+
+.detalle-imagen .imagen-grande {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.detalle-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 450px;
+    width: 100%;
+    padding: 20px;
+    background-color: var(--color-blanco);
+    border: 2px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+.detalle-info .detalle-nombre {
+    font-size: 1.6rem;
+    color: var(--color-texto);
+}
+
+.detalle-info .detalle-precio {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+.detalle-info .detalle-stock {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.detalle-info .detalle-descripcion {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--color-texto);
+}
+
+.estado-disponible,
+.estado-no-disponible {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 5px;
+    color: var(--color-blanco);
+}
+
+/* CONTROLES DE CANTIDAD Y AGREGAR */
+.boxControles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.boxControles .btnControl {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 1px solid var(--color-borde);
+    border-radius: 5px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    cursor: pointer;
+}
+
+.boxControles .btnControl:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boxControles .valor {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.boxControlesAgregar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.boxControlesAgregar .btnAgregar,
+.boxControlesAgregar .btnVolver {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boxControlesAgregar .btnAgregar {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.boxControlesAgregar .btnAgregar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boxControlesAgregar .btnVolver {
+    background-color: #d1d5db;
+    color: #111827;
+}
+
+.mensaje-agregado {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}

@@ -16,8 +16,8 @@ form?.addEventListener("submit", (event: SubmitEvent) => {
   const formElement = event.currentTarget as HTMLFormElement;
   const formData = new FormData(formElement);
 
-  const inputEmail = (formData.get("email") as string | null)?.trim() ?? "";
-  const inputContrasenia = (formData.get("contrasenia") as string | null) ?? "";
+  const inputEmail = formData.get("email") as string | null;
+  const inputContrasenia = formData.get("contrasenia") as string | null;
 
   const usuarioEncontrado = usuarios.find(
     (u: IUser) => u.email === inputEmail && u.contrasenia === inputContrasenia
